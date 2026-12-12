@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>副业图鉴 · Side Hustle Atlas — 19 份副业榜单，181 项副业逐条拆解</title>
-  <meta name="description" content="把闲鱼、福布斯中国等 19 份副业榜单收在一处，181 项副业逐条说明是什么、怎么赚钱、出现在哪份榜单的什么位置；另有 46 个 GitHub 开源项目，以及中国、美国、日本、英国、台湾的副业数据。">
+  <meta name="description" content="把闲鱼、福布斯中国等 19 份副业榜单收在一处，181 项副业逐条说明是什么、怎么赚钱、出现在哪份榜单的什么位置；另有 1950 条公开差评挖出的 11 个机会、46 个 GitHub 开源项目，以及中国、美国、日本、英国、台湾的副业数据。">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:title" content="副业图鉴 · Side Hustle Atlas">
-  <meta property="og:description" content="19 份副业榜单，181 项副业逐条拆解，46 个 GitHub 开源项目，以及五个国家与地区的副业数据。">
+  <meta property="og:description" content="19 份副业榜单，181 项副业逐条拆解；1950 条公开差评反推出的 11 个机会；46 个 GitHub 开源项目与五地副业数据。">
   <meta property="og:locale" content="zh_CN">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230a84ff'/%3E%3Cstop offset='1' stop-color='%23af52de'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23fff'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
@@ -36,6 +36,7 @@
       <nav class="nav-links" aria-label="页面导航">
         <a href="#overview">总览</a>
         <a href="#lists">榜单</a>
+        <a href="#opps">机会</a>
         <a href="#explorer">副业库</a>
         <a href="#github">GitHub</a>
         <a href="#global">全球</a>
@@ -55,6 +56,7 @@
       <nav aria-label="移动端导航">
         <a href="#overview">总览</a>
         <a href="#lists">榜单</a>
+        <a href="#opps">机会</a>
         <a href="#explorer">副业库</a>
         <a href="#github">GitHub</a>
         <a href="#global">全球</a>
@@ -134,6 +136,42 @@
           </figure>
           <ul class="poster-grid" id="posterGrid" aria-label="官方海报六联"></ul>
           <p class="poster-note">图片版权归闲鱼及原发布方所有，此处仅作引用说明；点击任意一张可放大查看。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="opps">
+      <div class="container">
+        <p class="eyebrow reveal">机会地图</p>
+        <h2 class="section-title reveal">差评里，藏着下一种副业。</h2>
+        <p class="section-lede reveal">榜单告诉你「有什么」，差评告诉你「哪里没人做好」。这里把 8 个平台的公开评论抓下来，只看 1–2 星，归成 8 类痛点，再和榜单需求、已有供给交叉，推导出可以验证的机会。</p>
+
+        <ol class="method-steps" id="oppMethod"></ol>
+
+        <div class="pain-board">
+          <div class="pain-apps-col">
+            <h3 class="subsection-title">样本：8 个平台的低分评论</h3>
+            <ul class="pain-apps" id="painApps"></ul>
+            <p class="pain-note" id="painWindow"></p>
+          </div>
+          <div class="pain-bars-col">
+            <h3 class="subsection-title">低分评论在骂什么</h3>
+            <ul class="pain-bars" id="painBars"></ul>
+            <p class="pain-note">同一条评论可能落进多个主题，所以计数相加会大于低分评论总数。</p>
+          </div>
+        </div>
+
+        <h3 class="subsection-title reveal">十一条可以验证的机会</h3>
+        <p class="section-lede reveal">每条标了证据强度：差评（需求没被满足）× 榜单/岗位（有人已经在付钱）× 供给（有可交付的方案）。三段都亮的排前面，只有一段的写明待验证。</p>
+        <ul class="opp-grid" id="oppGrid"></ul>
+
+        <div class="opp-not reveal">
+          <h4>不碰的四件事</h4>
+          <ul id="oppNot"></ul>
+        </div>
+        <div class="opp-limits reveal">
+          <h4>这份分析的局限</h4>
+          <ul id="oppLimits"></ul>
         </div>
       </div>
     </section>
@@ -278,6 +316,7 @@
 
   <script src="data.js"></script>
   <script src="data2.js"></script>
+  <script src="data3.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

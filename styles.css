@@ -592,6 +592,69 @@ img, svg { display: block; }
 .poster-tag { align-self: flex-start; margin-top: 8px; padding: 3px 9px; border-radius: 7px; background: var(--bg-fill); font-size: 12px; color: var(--text-2); }
 .poster-note { margin-top: 20px; font-size: 13px; line-height: 1.5; color: var(--text-3); }
 
+/* ---------- 机会地图 ---------- */
+.method-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 44px 0 0; padding: 0; list-style: none; }
+.method-steps li { padding: 26px 26px 24px; border-radius: var(--radius-lg); background: var(--bg-card-2); }
+.method-steps .step-no { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: var(--blue); }
+.method-steps h4 { margin-top: 8px; font-size: 19px; font-weight: 600; letter-spacing: -0.012em; }
+.method-steps p { margin-top: 6px; font-size: 14px; line-height: 1.55; color: var(--text-2); }
+
+.pain-board { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 56px; margin-top: 40px; }
+.pain-board .subsection-title { margin-top: 0; }
+.pain-apps { display: grid; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+.pain-app { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 12px 15px; border-radius: 14px; background: var(--bg-card); }
+.pain-app-name { font-size: 15px; font-weight: 600; }
+.pain-app-market { font-size: 12px; color: var(--text-3); }
+.pain-app-num { font-size: 14px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.pain-app-num small { font-weight: 400; color: var(--text-3); }
+.pain-app-bar { grid-column: 1 / -1; height: 4px; margin-top: 7px; border-radius: 2px; background: var(--bg-fill-2); overflow: hidden; }
+.pain-app-bar i { display: block; height: 100%; border-radius: 2px; background: var(--blue); }
+.pain-note { margin-top: 14px; font-size: 12px; line-height: 1.55; color: var(--text-3); }
+
+.pain-bars { display: grid; gap: 15px; margin: 16px 0 0; padding: 0; list-style: none; }
+.pain-bar-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 14px; }
+.pain-bar-name { font-weight: 600; }
+.pain-bar-n { color: var(--text-2); font-variant-numeric: tabular-nums; }
+.pain-bar-track { height: 8px; margin-top: 6px; border-radius: 4px; background: var(--bg-fill-2); overflow: hidden; }
+.pain-bar-track i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #0a84ff, #64d2ff); }
+.pain-bar-d { margin-top: 5px; font-size: 13px; line-height: 1.45; color: var(--text-3); }
+
+.opp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin: 28px 0 0; padding: 0; list-style: none; }
+.opp-card {
+  display: flex; flex-direction: column; gap: 12px; padding: 28px;
+  border-radius: var(--radius-xl); background: var(--bg-card); box-shadow: var(--shadow-1);
+  transition: box-shadow 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.opp-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-2); }
+.opp-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.opp-idx { font-size: 12px; font-weight: 600; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.opp-strength { display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 980px; background: var(--bg-fill); font-size: 11px; font-weight: 600; color: var(--text-2); white-space: nowrap; }
+.opp-strength i { width: 6px; height: 6px; border-radius: 50%; background: var(--separator); }
+.opp-strength i.on { background: var(--blue); }
+.opp-strength em { font-style: normal; margin-right: 2px; }
+.opp-title { font-size: 22px; font-weight: 600; line-height: 1.2; letter-spacing: -0.018em; }
+.opp-one { font-size: 15px; line-height: 1.5; color: var(--text-2); }
+.opp-quote { margin: 2px 0 0; padding: 12px 14px; border-radius: 0 10px 10px 0; border-left: 3px solid var(--blue); background: var(--bg-fill-2); font-size: 14px; line-height: 1.5; }
+.opp-quote cite { display: block; margin-top: 6px; font-style: normal; font-size: 12px; color: var(--text-3); }
+.opp-quote-zh { display: block; margin-top: 7px; font-size: 13px; line-height: 1.5; color: var(--text-2); }
+.opp-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 7px 12px; margin: 0; font-size: 13px; line-height: 1.5; }
+.opp-facts dt { color: var(--text-3); white-space: nowrap; }
+.opp-facts dd { margin: 0; color: var(--text); }
+.opp-how { margin: 0; padding-left: 16px; font-size: 13px; line-height: 1.6; color: var(--text-2); }
+.opp-why { font-size: 12px; line-height: 1.55; color: var(--text-3); }
+.opp-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.opp-links span { font-size: 12px; color: var(--text-3); }
+.opp-link { padding: 3px 9px; border: 0; border-radius: 7px; background: var(--bg-fill); color: var(--link); font-size: 12px; cursor: pointer; }
+.opp-link:hover { background: var(--bg-fill-2); }
+.opp-care { padding: 8px 10px; border-radius: 9px; background: var(--warn-bg); color: var(--warn-text); font-size: 12px; line-height: 1.5; }
+
+.opp-not { margin-top: 48px; padding: 26px 28px; border-radius: var(--radius-lg); background: var(--warn-bg); border: 1px solid var(--warn-border); }
+.opp-not h4 { font-size: 16px; font-weight: 600; color: var(--warn-text); }
+.opp-not ul { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; line-height: 1.55; color: var(--warn-text); }
+.opp-limits { margin-top: 28px; }
+.opp-limits h4 { font-size: 14px; font-weight: 600; color: var(--text-2); }
+.opp-limits ul { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 5px; font-size: 13px; line-height: 1.55; color: var(--text-3); }
+
 /* ---------- 副业库 ---------- */
 .toolbar { display: flex; flex-direction: column; gap: 14px; margin-bottom: 14px; }
 .search {
@@ -899,6 +962,9 @@ img, svg { display: block; }
   .poster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .film-band { padding: 84px 0 76px; }
   .film-card { margin-top: 34px; border-radius: 24px; }
+  .method-steps { grid-template-columns: 1fr; gap: 12px; margin-top: 34px; }
+  .pain-board { grid-template-columns: 1fr; gap: 36px; margin-top: 48px; }
+  .opp-grid { grid-template-columns: 1fr; gap: 14px; }
   .section { padding: 80px 0; }
   .hero { padding: 64px 0 80px; }
   .hero-deck { grid-template-columns: 1fr; gap: 14px; margin-top: 52px; }

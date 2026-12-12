@@ -469,7 +469,7 @@
     }).join('');
 
     $('#heroLede').textContent = '把散落在各家报告里的副业榜单收在一处。每一项都说明它是什么、怎么赚钱、出现在哪份榜单的什么位置，另有 ' +
-      SA.REPOS.length + ' 个 GitHub 开源项目和 ' + countries + ' 个国家与地区的副业数据。';
+      SA.REPOS.length + ' 个 GitHub 开源项目和 ' + countries + ' 个国家与地区的副业数据；再用 1950 条公开差评挖出 11 个可以验证的机会。';
 
     $('#listsLede').textContent = LISTS.length + ' 份榜单与清单，按发布方分成三组。先选一份，再按原榜单的顺序看每一项；点开任意一项可以看详情。';
     $('#githubLede').textContent = '收录了 ' + SA.REPOS.length + ' 个与副业有关的开源仓库，按主题分成 ' + SA.REPO_CATS.length + ' 类：从副业方法论、AI 变现，到一人公司的案例与工具。';
@@ -688,6 +688,70 @@
     sync();
   }
 
+  /* ---------- 机会地图 ---------- */
+  function renderOpps() {
+    var P = SA.PAIN;
+    if (!P) return;
+    var total = P.apps.reduce(function (s, a) { return s + a.total; }, 0);
+    var low = P.apps.reduce(function (s, a) { return s + a.low; }, 0);
+
+    $('#oppMethod').innerHTML = [
+      { n: '抓差评', d: '8 个平台的 ' + total + ' 条公开评论里，挑出 ' + low + ' 条 1–2 星，只看卖家与接单方的视角。' },
+      { n: '归主题', d: '按费用、封号、纠纷、客服、曝光等主题打标，再回读样本，去掉误伤和买家抱怨。' },
+      { n: '三源交叉', d: '差评（需求没被满足）× 榜单与岗位（有人已经在付钱）× 供给（有可交付的方案）。三段都亮的才叫机会。' }
+    ].map(function (s, i) {
+      return '<li class="reveal" style="--d:' + (i * 0.05).toFixed(2) + 's"><span class="step-no">0' + (i + 1) + '</span>' +
+        '<h4>' + esc(s.n) + '</h4><p>' + esc(s.d) + '</p></li>';
+    }).join('');
+
+    $('#painApps').innerHTML = P.apps.map(function (a) {
+      var pct = Math.round(a.low / a.total * 100);
+      return '<li class="pain-app"><span class="pain-app-name">' + esc(a.name) + '</span>' +
+        '<span class="pain-app-num">' + a.low + '<small> / ' + a.total + ' 条</small></span>' +
+        '<span class="pain-app-market">' + esc(a.market) + ' · ' + esc(a.from) + ' 起</span>' +
+        '<span class="pain-app-bar"><i style="width:' + pct + '%"></i></span></li>';
+    }).join('');
+    $('#painWindow').textContent = '抓取时间：' + P.window + '。来自 Apple App Store 公开评论接口，站内不显示用户名。';
+
+    var max = Math.max.apply(null, P.themes.map(function (t) { return t.n; }));
+    $('#painBars').innerHTML = P.themes.slice().sort(function (a, b) { return b.n - a.n; }).map(function (t) {
+      return '<li><div class="pain-bar-top"><span class="pain-bar-name">' + esc(t.name) + '</span>' +
+        '<span class="pain-bar-n">' + t.n + ' 条</span></div>' +
+        '<div class="pain-bar-track"><i style="width:' + Math.round(t.n / max * 100) + '%"></i></div>' +
+        '<p class="pain-bar-d">' + esc(t.d) + '</p></li>';
+    }).join('');
+
+    $('#oppGrid').innerHTML = SA.OPPS.map(function (o, i) {
+      var q = o.quotes[0];
+      var dots = [1, 2, 3].map(function (k) { return '<i class="' + (k <= o.strength ? 'on' : '') + '"></i>'; }).join('');
+      var label = o.strength >= 3 ? '三源' : o.strength === 2 ? '双源' : '待验证';
+      return '<li class="opp-card reveal" style="--d:' + Math.min(i * 0.03, 0.24).toFixed(2) + 's">' +
+        '<div class="opp-top"><span class="opp-idx">' + (i < 9 ? '0' : '') + (i + 1) + '</span>' +
+        '<span class="opp-strength" title="证据强度：差评 / 需求 / 供给">' + dots + '<em>' + label + '</em></span></div>' +
+        '<h4 class="opp-title">' + esc(o.n) + '</h4>' +
+        '<p class="opp-one">' + esc(o.one) + '</p>' +
+        '<blockquote class="opp-quote">「' + esc(q.q) + '」' +
+        (o.qzh ? '<span class="opp-quote-zh">' + esc(o.qzh) + '</span>' : '') +
+        '<cite>' + esc(q.app) + ' · 1–2 星公开评论</cite></blockquote>' +
+        '<dl class="opp-facts">' +
+        '<dt>谁在痛</dt><dd>' + esc(o.who) + '</dd>' +
+        '<dt>缺口</dt><dd>' + esc(o.gap) + '</dd>' +
+        '<dt>怎么收钱</dt><dd>' + esc(o.price) + '</dd>' +
+        '<dt>7 天验证</dt><dd>' + esc(o.test) + '</dd>' +
+        '</dl>' +
+        '<ul class="opp-how">' + o.how.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ul>' +
+        '<p class="opp-why">' + esc(o.why.join('　·　')) + '</p>' +
+        (o.links.length ? '<div class="opp-links"><span>关联条目</span>' + o.links.map(function (n) {
+          return '<button class="opp-link" type="button" data-item-name="' + esc(n) + '">' + esc(n) + '</button>';
+        }).join('') + '</div>' : '') +
+        (o.care ? '<p class="opp-care">' + esc(o.care) + '</p>' : '') +
+        '</li>';
+    }).join('');
+
+    $('#oppNot').innerHTML = SA.OPP_NOT.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
+    $('#oppLimits').innerHTML = P.limits.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
+  }
+
   /* ---------- 外观与导航 ---------- */
   function setTheme(dark, save) {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
@@ -771,6 +835,13 @@
     document.addEventListener('click', function (e) {
       var shot = e.target.closest('[data-poster]');
       if (shot) { openLightbox(parseInt(shot.dataset.poster, 10), shot); return; }
+
+      var named = e.target.closest('[data-item-name]');
+      if (named) {
+        var linked = NAME.get(named.dataset.itemName);
+        if (linked) openSheet(linked.id, [linked.id]);
+        return;
+      }
 
       var goto = e.target.closest('[data-goto-list]');
       if (goto) { closeSheet(); goToList(goto.dataset.gotoList); return; }
@@ -886,6 +957,7 @@
   renderGlobal();
   renderGuide();
   renderPosters();
+  renderOpps();
   initFilm();
   initChipRows();
   initNav();
